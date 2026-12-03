@@ -74,7 +74,7 @@ Partners audience name does not imply enrollment in an optional commercial
 partner program or grant listing, clinical or pet-data authority.
 
 The ordinary local hostname is `partners.zigpaw.test`; the planned production
-hostname is `partners.zigpaw.app`. This naming change does not establish a
+hostname is `partners.zigpaw.com`. This naming change does not establish a
 production deployment or new provider capabilities. Dated checkpoints below
 retain their original evidence and internal Business contract terminology.
 
@@ -184,7 +184,7 @@ publication does not authorize another push.
 > records the latest source and acceptance limits. Current runtime, affected
 > browser acceptance and production readiness require their own verification.
 
-`zigpaw-business` is the Partners workspace for every organization that serves pets. It is a single Laravel/Livewire BFF with the planned production origin `partners.zigpaw.app`; the workspace selects a category template instead of deploying separate vet, groomer, kennel, breeder, or shelter applications.
+`zigpaw-business` is the Partners workspace for every organization that serves pets. It is a single Laravel/Livewire BFF with the planned production origin `partners.zigpaw.com`; the workspace selects a category template instead of deploying separate vet, groomer, kennel, breeder, or shelter applications.
 
 The browser receives only an opaque, host-only session and never receives platform access or refresh tokens.
 
@@ -202,7 +202,7 @@ Insurance and other online products remain directory/affiliate resources, not Bu
 
 ```mermaid
 flowchart LR
-    User["Provider staff"] --> Workspace["partners.zigpaw.app<br/>one Partners workspace"]
+    User["Provider staff"] --> Workspace["partners.zigpaw.com<br/>one Partners workspace"]
     Workspace --> Registry["Provider template registry"]
     Registry --> Vet["Veterinary template"]
     Registry --> Care["Grooming, boarding,<br/>sitting and mobile-care"]
@@ -228,10 +228,10 @@ flowchart TD
 
 ## Boundary
 
-- Planned production: `partners.zigpaw.app`.
+- Planned production: `partners.zigpaw.com`.
 - Local: `partners.zigpaw.test`.
-- Identity: `auth.zigpaw.app` using Authorization Code, PKCE and confidential clients.
-- Canonical API: `https://api.zigpaw.app`. Management and clinical requests
+- Identity: `auth.zigpaw.com` using Authorization Code, PKCE and confidential clients.
+- Canonical API: `https://api.zigpaw.com`. Management and clinical requests
   use this fixed server-configured origin with separate OAuth clients, scopes,
   token stores, session endpoints and generated operation allowlists.
 - Management audience: `/v1/business/*` with `business:*` scopes.
@@ -241,7 +241,7 @@ flowchart TD
 
 The platform checks both token scope and the authenticated user's active organization membership before it returns data or accepts a write. Sign-out requests canonical token revocation and a signed identity-session termination, then always invalidates the local portal session even if the upstream service is unavailable. Do not add direct database access as a shortcut.
 
-`auth.zigpaw.app` is the only identity and OAuth issuer. Authorization-code
+`auth.zigpaw.com` is the only identity and OAuth issuer. Authorization-code
 exchange and refresh use its fixed server-configured token endpoint; browser
 input cannot select an issuer or API origin.
 
@@ -270,14 +270,14 @@ remain independent throughout this recovery.
 flowchart LR
     Browser["Partner staff browser"]
 
-    subgraph BusinessOrigin["partners.zigpaw.app — independent deployment"]
+    subgraph BusinessOrigin["partners.zigpaw.com — independent deployment"]
         UI["Laravel + Livewire BFF<br/>HTML, Livewire requests and CSRF"]
         LocalState["Portal-only Redis state<br/>encrypted sessions, OAuth tokens, cache and jobs"]
         UI -->|"opaque session handle"| LocalState
     end
 
-    Identity["auth.zigpaw.app<br/>Fortify + Passport"]
-    API["api.zigpaw.app/v1/business/*<br/>canonical business API"]
+    Identity["auth.zigpaw.com<br/>Fortify + Passport"]
+    API["api.zigpaw.com/v1/business/*<br/>canonical business API"]
     Platform["Platform policies, models, database, queues and provider adapters"]
 
     Browser -->|"same-origin HTTPS"| UI
@@ -318,9 +318,9 @@ only the Platform-returned grant capabilities.
 ```mermaid
 sequenceDiagram
     actor User as Partner staff
-    participant BFF as partners.zigpaw.app BFF
-    participant Identity as auth.zigpaw.app
-    participant API as api.zigpaw.app/v1
+    participant BFF as partners.zigpaw.com BFF
+    participant Identity as auth.zigpaw.com
+    participant API as api.zigpaw.com/v1
 
     User->>BFF: GET /auth/login
     BFF-->>User: Redirect with state and PKCE challenge
@@ -444,8 +444,8 @@ certificate. Keep certificate verification enabled; never replace this with
 deployment trust store and does not use a local Herd CA path.
 
 The planned canonical production callbacks are
-`https://partners.zigpaw.app/auth/callback` and
-`https://partners.zigpaw.app/clinical/auth/callback`; local development uses the
+`https://partners.zigpaw.com/auth/callback` and
+`https://partners.zigpaw.com/clinical/auth/callback`; local development uses the
 matching `partners.zigpaw.test` paths. Staging expects
 `partners.staging.zigpaw.app` with the same two callback paths. Replace the
 previous callback origins on the existing matching Platform clients before

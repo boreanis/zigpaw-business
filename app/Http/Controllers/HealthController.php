@@ -132,7 +132,7 @@ class HealthController extends Controller
                 ->timeout(5)
                 // The canonical API ingress exposes its runtime probe at
                 // /health. /health/ready belongs to Platform's browser/web
-                // runtime and is not available on api.zigpaw.app.
+                // runtime and is not available on api.zigpaw.com.
                 ->get('/health');
 
             return $response->successful()

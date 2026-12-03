@@ -264,7 +264,7 @@ class PlatformApiClientTest extends TestCase
     {
         Http::fake([
             'https://api.zigpaw.test/v1/business/provider-claims*' => Http::response([
-                'type' => 'https://api.zigpaw.app/problems/feature-unavailable',
+                'type' => 'https://api.zigpaw.com/problems/feature-unavailable',
                 'title' => 'Feature unavailable',
                 'status' => 404,
                 'detail' => 'This business feature is not available for this account.',

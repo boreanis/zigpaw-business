@@ -121,7 +121,6 @@ class BusinessWorkspaceTest extends TestCase
 
         $this->assertSame('—', $component->instance()->displayDate('not-a-date'));
         $this->assertSame('—', $component->instance()->displayDateTime('not-a-date'));
-        $this->assertSame('—', $component->instance()->displayRelative('not-a-date'));
     }
 
     public function test_sign_in_feedback_is_shown_on_the_signed_out_workspace(): void

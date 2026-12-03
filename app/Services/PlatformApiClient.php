@@ -162,12 +162,6 @@ class PlatformApiClient
     }
 
     /** @return PageEnvelope */
-    public function bookingProfiles(string $accessToken, string $organizationId, int $page = 1, int $perPage = 25): array
-    {
-        return $this->getPage('/v1/business/booking-profiles', $accessToken, $organizationId, $page, $perPage);
-    }
-
-    /** @return PageEnvelope */
     public function bookings(
         string $accessToken,
         string $organizationId,

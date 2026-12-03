@@ -12,8 +12,8 @@ final class BusinessApiOperations
 {
     /** @var array<string, string> */
     public const CONTRACT_SHA256 = [
-        'business-v1' => '9183e4bc69481646f3fc57bd75718efece11fd866d208f3a2df93536dc20c184',
-        'clinical-v1' => '863c808d337b56d75973cc2ac08c8c04a5ef89d0c94f1fa8404b0d13374ed126',
+        'business-v1' => '7163b70f445c671b6123d5101afc1282ca8289b24d94c85a30bd634871169a08',
+        'clinical-v1' => '3a0e68a59eb60f07beb6e83b5be533569528ef308b29dbea5fa074b8cb557393',
     ];
 
     /** @var list<array{contract: string, operation_id: string, method: string, path: string}> */

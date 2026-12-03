@@ -38,7 +38,7 @@ class CanonicalPlatformConfigurationTest extends TestCase
         }
     }
 
-    public function test_api_endpoint_is_one_configured_authority_for_every_market(): void
+    public function test_api_endpoint_is_one_configured_authority_for_every_country(): void
     {
         $this->assertSame('https://api.zigpaw.test', config('platform.api_url'));
         $this->assertSame('https://api.zigpaw.test', config('platform_clinical.api_url'));
@@ -114,7 +114,7 @@ class CanonicalPlatformConfigurationTest extends TestCase
             config()->set('platform.auth_url', 'https://regional-id.zigpaw.app');
             $this->assertFalse(PlatformConfiguration::isSafe());
 
-            config()->set('platform.auth_url', 'https://auth.zigpaw.app');
+            config()->set('platform.auth_url', 'https://auth.zigpaw.com');
             config()->set('platform.api_url', 'https://api-au.zigpaw.app');
             $this->assertFalse(PlatformConfiguration::isSafe());
         });
@@ -176,7 +176,7 @@ class CanonicalPlatformConfigurationTest extends TestCase
         $originalEnvironment = app()->environment();
 
         try {
-            foreach (['local' => 'zigpaw.test', 'testing' => 'zigpaw.test', 'staging' => 'staging.zigpaw.app', 'production' => 'zigpaw.app'] as $environment => $suffix) {
+            foreach (['local' => 'zigpaw.test', 'testing' => 'zigpaw.test', 'staging' => 'staging.zigpaw.app', 'production' => 'zigpaw.com'] as $environment => $suffix) {
                 app()->detectEnvironment(fn (): string => $environment);
                 config()->set(['app.url' => "https://partners.{$suffix}", 'platform.staged_browser_qa' => false]);
 
@@ -204,6 +204,13 @@ class CanonicalPlatformConfigurationTest extends TestCase
                     ]);
                     $this->assertFalse(PlatformConfiguration::isSafe($context), 'Retired origin: '.$environment.': '.$context);
                     config()->set('app.url', "https://partners.{$suffix}");
+                    if ($environment === 'production') {
+                        config()->set("{$prefix}.oauth_redirect_uri", "https://partners.zigpaw.app{$callback}");
+                        $this->assertFalse(PlatformConfiguration::isSafe($context), 'Former production callback: '.$context);
+                        config()->set("{$prefix}.oauth_redirect_uri", "https://partners.{$suffix}{$callback}");
+                        config()->set("{$prefix}.api_url", 'https://api.zigpaw.app');
+                        $this->assertFalse(PlatformConfiguration::isSafe($context), 'Former production API origin: '.$context);
+                    }
                 }
             }
         } finally {
@@ -218,10 +225,10 @@ class CanonicalPlatformConfigurationTest extends TestCase
 
         try {
             config()->set([
-                'app.url' => 'https://partners.zigpaw.app',
-                'platform.api_url' => 'https://api.zigpaw.app',
-                'platform.auth_url' => 'https://auth.zigpaw.app',
-                'platform.oauth_redirect_uri' => 'https://partners.zigpaw.app/auth/callback',
+                'app.url' => 'https://partners.zigpaw.com',
+                'platform.api_url' => 'https://api.zigpaw.com',
+                'platform.auth_url' => 'https://auth.zigpaw.com',
+                'platform.oauth_redirect_uri' => 'https://partners.zigpaw.com/auth/callback',
             ]);
             $assertions();
         } finally {

@@ -11,7 +11,7 @@
     },
     "servers": [
         {
-            "url": "https://api.zigpaw.app/v1",
+            "url": "https://api.zigpaw.com/v1",
             "description": "Production"
         }
     ],
@@ -2912,12 +2912,12 @@
         "securitySchemes": {
             "zigpawOAuth": {
                 "type": "oauth2",
-                "description": "OAuth 2.0 Authorization Code with PKCE through the canonical auth host. Browser tokens remain in the portal BFF; native clients store them in the platform secure keychain. Markets select localized commercial data, not a different issuer or database.",
+                "description": "OAuth 2.0 Authorization Code with PKCE through the canonical auth host. Browser tokens remain in the portal BFF; native clients store them in the platform secure keychain. Countries select localized commercial data, not a different issuer or database.",
                 "flows": {
                     "authorizationCode": {
-                        "authorizationUrl": "https://auth.zigpaw.app/oauth/authorize",
-                        "tokenUrl": "https://auth.zigpaw.app/oauth/token",
-                        "refreshUrl": "https://auth.zigpaw.app/oauth/token",
+                        "authorizationUrl": "https://auth.zigpaw.com/oauth/authorize",
+                        "tokenUrl": "https://auth.zigpaw.com/oauth/token",
+                        "refreshUrl": "https://auth.zigpaw.com/oauth/token",
                         "scopes": {
                             "consumer:read": "Read the signed-in customer account and its authorized pet data.",
                             "consumer:write": "Update the signed-in customer account and its authorized pet data.",

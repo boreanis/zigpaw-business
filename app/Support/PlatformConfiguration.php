@@ -59,7 +59,7 @@ class PlatformConfiguration
         $suffix = match (app()->environment()) {
             'local', 'testing' => 'zigpaw.test',
             'staging' => 'staging.zigpaw.app',
-            'production' => 'zigpaw.app',
+            'production' => 'zigpaw.com',
             default => null,
         };
 

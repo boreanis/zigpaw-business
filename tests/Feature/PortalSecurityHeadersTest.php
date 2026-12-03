@@ -45,7 +45,7 @@ class PortalSecurityHeadersTest extends TestCase
             'ordinary local' => ['local', 'zigpaw.test', false],
             'staged local QA' => ['local', 'zigpaw.test', true],
             'staging' => ['staging', 'staging.zigpaw.app', false],
-            'production' => ['production', 'zigpaw.app', false],
+            'production' => ['production', 'zigpaw.com', false],
         ];
     }
 

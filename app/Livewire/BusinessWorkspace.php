@@ -451,11 +451,6 @@ class BusinessWorkspace extends Component
             : '—';
     }
 
-    public function displayRelative(?string $value): string
-    {
-        return $this->displayCarbon($value)?->diffForHumans() ?? '—';
-    }
-
     public function changePage(string $resource, int $page): void
     {
         if ($resource === 'organizations') {
