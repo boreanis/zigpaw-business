@@ -78,7 +78,7 @@ php artisan view:clear
 php artisan view:cache
 ```
 
-`BusinessUiComponentsTest` verifies the closed/open ARIA contract, named overlay slots, close/initial-focus hooks, toast live-region/dismissal hooks, the keyboard/focus/scroll/backdrop controller contract, and the maximum 500 font weight. `BusinessWorkspaceTest` verifies the API-backed claim modal and service drawer states in their real Livewire workflows. `ClinicalUiComponentsTest` verifies clinical label/hint/error relationships, reusable feedback/action/status/pagination markup, segmented-filter state, and prevents raw page-specific action, status, or empty-state primitives from returning.
+`BusinessUiComponentsTest` verifies the closed/open ARIA contract, named overlay slots, close/initial-focus hooks, toast live-region/dismissal hooks, the keyboard/focus/scroll/backdrop controller contract, and the maximum 500 font weight. `BusinessWorkspaceTest` verifies the API-backed claim modal and service drawer states in their real Livewire workflows. `ClinicalUiComponentsTest` verifies clinical label/hint/error relationships, reusable feedback/action/status/pagination markup, and prevents raw page-specific action, status, or empty-state primitives from returning.
 
 ## Follow-up contract
 
