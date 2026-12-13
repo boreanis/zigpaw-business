@@ -139,7 +139,7 @@ class BusinessUiComponentsTest extends TestCase
         $this->assertStringContainsString("window.addEventListener('business:toast'", $script);
     }
 
-    public function test_business_styles_keep_controls_and_headings_at_regular_or_light_weights(): void
+    public function test_business_styles_preserve_typography_overlay_controls_and_explicit_theme(): void
     {
         $css = file_get_contents(resource_path('css/business.css'));
 
@@ -152,13 +152,7 @@ class BusinessUiComponentsTest extends TestCase
         $this->assertStringContainsString('.overlay-actions { display: flex; flex: 0 0 auto; align-items: center; justify-content: flex-end; gap: 8px; }', $css);
         $this->assertStringContainsString('.overlay-actions .button { flex: 1; min-height: 44px; }', $css);
         $this->assertStringContainsString('env(safe-area-inset-bottom)', $css);
-    }
 
-    public function test_explicit_theme_choice_overrides_the_system_wordmark_variant(): void
-    {
-        $css = file_get_contents(resource_path('css/business.css'));
-
-        $this->assertIsString($css);
         $this->assertStringContainsString(':root[data-theme="light"] .brand-light { display: block !important; }', $css);
         $this->assertStringContainsString(':root[data-theme="light"] .brand-dark { display: none !important; }', $css);
         $this->assertStringContainsString(':root[data-theme="dark"] .brand-light { display: none !important; }', $css);
@@ -268,20 +262,17 @@ class BusinessUiComponentsTest extends TestCase
             ->assertSee('data-theme-toggle', false)
             ->assertSee('aria-label="Change appearance"', false);
 
+    }
+
+    public function test_workspace_content_is_the_skip_link_target_and_panels_remain_content_driven(): void
+    {
         $layout = file_get_contents(resource_path('views/components/layouts/portal.blade.php'));
         $shell = file_get_contents(resource_path('views/components/business/shell.blade.php'));
         $this->assertIsString($layout);
         $this->assertIsString($shell);
         $this->assertStringContainsString('href="#main-content"', $layout);
-        $this->assertStringContainsString('id="main-content"', $shell);
-    }
-
-    public function test_workspace_content_is_the_skip_link_target_and_panels_remain_content_driven(): void
-    {
-        $shell = file_get_contents(resource_path('views/components/business/shell.blade.php'));
         $css = file_get_contents(resource_path('css/business.css'));
 
-        $this->assertIsString($shell);
         $this->assertIsString($css);
         $this->assertStringContainsString('<main id="main-content" class="workspace-main" tabindex="-1"', $shell);
         $this->assertStringNotContainsString('<main id="main-content" class="business-shell">', $shell);
