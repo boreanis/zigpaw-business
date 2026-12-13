@@ -4,7 +4,7 @@
 
 Booking detail shows the current opening note and the authorized conversation, newest messages first, ten per page. A failed conversation read has its own retry. An explicit branch pause turns off incoming requests at that branch even if its provider accepts requests elsewhere. Completion is available from the confirmed appointment start. After a provider proposes a time, its provider reminder stops. The customer can receive one reminder in the Updates inbox during the final day before their decision deadline.
 
-Revenue shows each commission status separately for each currency. Approved payable, paid, pending and reversed amounts retain their individual labels. The Platform formats individual amounts and totals at the settlement currency’s precision. A flat fee follows the agreement currency even when the customer paid in a different currency.
+Revenue shows each commission status separately for each currency. Approved payable, paid, pending and reversed amounts retain their individual labels. Platform supplies integer minor-unit amounts and the settlement currency. Business formats individual amounts and totals using the currency policy generated from the Platform Business contract. Regenerate the bindings when that policy changes. An unsupported currency or invalid amount shows “Unavailable”. A flat fee follows the agreement currency even when the customer paid in a different currency.
 
 When two operators edit one location, Booking setup keeps the second operator’s draft and shows **Reload latest settings**. This action asks before discarding the draft. Weekly hours may repeat in different seasons. A conflict requires active rules to cover the same weekday, date and time.
 
@@ -413,6 +413,8 @@ Navigation is derived from API-provided capabilities and release state. Hiding a
 - A compatibility path to a removed historical partner or veterinary portal implementation.
 
 ## Setup
+
+Install PHP 8.5 with the Intl extension on every web and worker host. Run `composer check-platform-reqs` before serving the workspace. Revenue cards display the currency once, with each exact minor-unit amount.
 
 The lockfiles use PHP 8.5, Laravel 13.43.0, Livewire 4.4.8, PHPUnit 13.4.8,
 Vite 8.3.8, Laravel Vite Plugin 3.2.1 and Tailwind CSS 4.3.5. CI pins Node

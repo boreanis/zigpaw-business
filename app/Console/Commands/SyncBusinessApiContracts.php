@@ -40,7 +40,7 @@ class SyncBusinessApiContracts extends Command
             }
 
             $checksums = array_map(static fn (string $contents): string => hash('sha256', $contents), $encoded);
-            $generated = $this->generatedClass($operations, $checksums);
+            $generated = $this->generatedClass($operations, $checksums, $documents['business-v1']);
             $targets = [
                 'business-v1' => base_path('contracts/business-v1.json'),
                 'clinical-v1' => base_path('contracts/clinical-v1.json'),
@@ -136,10 +136,33 @@ class SyncBusinessApiContracts extends Command
     }
 
     /**
+     * @param  array<string, mixed>  $document
+     * @return list<string>
+     */
+    private function currencyScaleConstants(array $document): array
+    {
+        $policy = $document['x-zigpaw-country-currency-scales'] ?? [];
+        $lines = ['    public const COUNTRY_CURRENCY_SCALES = ['];
+        foreach (['whole', 'three', 'four', 'undefined', 'whole_in_hundredths', 'two_digit_fallback'] as $group) {
+            $codes = $policy[$group] ?? null;
+            if (! is_array($codes) || ! array_is_list($codes)
+                || ! array_all($codes, static fn ($code): bool => is_string($code) && preg_match('/^[A-Z]{3}$/D', $code) === 1)) {
+                throw new RuntimeException('The Business contract is missing a valid currency precision group.');
+            }
+            $quoted = array_map(static fn (string $code): string => var_export($code, true), $codes);
+            $lines[] = "        '{$group}' => [".implode(', ', $quoted).'],';
+        }
+        $lines[] = '    ];';
+
+        return $lines;
+    }
+
+    /**
      * @param  list<array{contract: string, operation_id: string, method: string, path: string}>  $operations
      * @param  array<string, string>  $checksums
+     * @param  array<string, mixed>  $business
      */
-    private function generatedClass(array $operations, array $checksums): string
+    private function generatedClass(array $operations, array $checksums, array $business): string
     {
         usort($operations, static fn (array $left, array $right): int => [$left['path'], $left['method']] <=> [$right['path'], $right['method']]);
         $lines = [
@@ -165,6 +188,8 @@ class SyncBusinessApiContracts extends Command
 
         $lines = [...$lines,
             '    ];',
+            '',
+            ...$this->currencyScaleConstants($business),
             '',
             '    /** @var list<array{contract: string, operation_id: string, method: string, path: string}> */',
             '    private const OPERATIONS = [',

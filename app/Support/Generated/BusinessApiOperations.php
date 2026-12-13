@@ -12,8 +12,17 @@ final class BusinessApiOperations
 {
     /** @var array<string, string> */
     public const CONTRACT_SHA256 = [
-        'business-v1' => '7163b70f445c671b6123d5101afc1282ca8289b24d94c85a30bd634871169a08',
+        'business-v1' => 'a07adaa17321bbc976b08a613d98c42007e65431a597c0f2ede52969f0e6ae5f',
         'clinical-v1' => '3a0e68a59eb60f07beb6e83b5be533569528ef308b29dbea5fa074b8cb557393',
+    ];
+
+    public const COUNTRY_CURRENCY_SCALES = [
+        'whole' => ['BIF', 'CLP', 'DJF', 'GNF', 'ISK', 'JPY', 'KMF', 'KRW', 'MGA', 'PYG', 'RWF', 'UGX', 'UYI', 'VND', 'VUV', 'XAF', 'XOF', 'XPF'],
+        'three' => ['BHD', 'IQD', 'JOD', 'KWD', 'LYD', 'OMR', 'TND'],
+        'four' => ['CLF', 'UYW'],
+        'undefined' => ['XAG', 'XAU', 'XBA', 'XBB', 'XBC', 'XBD', 'XDR', 'XPD', 'XPT', 'XSU', 'XTS', 'XUA', 'XXX'],
+        'whole_in_hundredths' => ['ISK', 'UGX'],
+        'two_digit_fallback' => ['USD', 'AUD', 'EUR', 'GBP', 'CAD', 'NZD'],
     ];
 
     /** @var list<array{contract: string, operation_id: string, method: string, path: string}> */

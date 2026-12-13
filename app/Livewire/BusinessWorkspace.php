@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Exceptions\PlatformApiException;
 use App\Livewire\Concerns\HandlesWorkspaceValidation;
+use App\Livewire\Concerns\LoadsWorkspacePages;
 use App\Services\PlatformApiClient;
 use App\Support\PartnerBookingStatus;
 use App\Support\PartnerOfferingScope;
@@ -20,6 +21,7 @@ use Livewire\Component;
 class BusinessWorkspace extends Component
 {
     use HandlesWorkspaceValidation;
+    use LoadsWorkspacePages;
 
     #[Url]
     public string $section = 'overview';
@@ -479,7 +481,7 @@ class BusinessWorkspace extends Component
 
         if (in_array($resource, ['commissions', 'agreements'], true)) {
             $this->authorizeSection('revenue');
-            $this->withApi(fn (PlatformApiClient $api, string $token) => $this->loadRevenuePage($api, $token, $this->requiredOrganizationId(), $resource, $page));
+            $this->withApi(fn (PlatformApiClient $api, string $token) => $this->loadWorkspacePage($api, $token, $this->requiredOrganizationId(), $resource, $page));
 
             return;
         }
@@ -1383,7 +1385,7 @@ class BusinessWorkspace extends Component
             'overview' => $this->loadOverview($api, $accessToken, $organizationId),
             'profile' => $this->hydrateBusinessProfile(),
             'listings' => $this->loadListings($api, $accessToken, $organizationId),
-            'bookings' => $this->loadBookingQueue($api, $accessToken, $organizationId),
+            'bookings' => $this->loadWorkspacePage($api, $accessToken, $organizationId, 'bookings', $this->currentPage('bookings')),
             'booking-setup' => $this->loadBookingSetup($api, $accessToken, $organizationId),
             'services' => $this->loadServices($api, $accessToken, $organizationId),
             'programs' => $this->assignPage('programs', $api->programs($accessToken, $organizationId, $this->currentPage('programs'))),
@@ -1391,17 +1393,6 @@ class BusinessWorkspace extends Component
             'team' => $this->assignPage('team', $api->team($accessToken, $organizationId, $this->currentPage('team'))),
             default => abort(404),
         };
-    }
-
-    private function loadBookingQueue(PlatformApiClient $api, string $accessToken, string $organizationId): void
-    {
-        $fetch = fn (int $page): array => $api->bookings($accessToken, $organizationId, $page, status: $this->bookingFilter());
-        $page = $fetch($this->currentPage('bookings'));
-        if ($page['data'] === [] && $this->bookingPage > $page['meta']['last_page']) {
-            $this->bookingPage = max(1, $page['meta']['last_page']);
-            $page = $fetch($this->bookingPage);
-        }
-        $this->assignPage('bookings', $page);
     }
 
     private function loadOverview(PlatformApiClient $api, string $accessToken, string $organizationId): void
@@ -1486,26 +1477,6 @@ class BusinessWorkspace extends Component
         }
 
         return $link;
-    }
-
-    private function loadRevenue(PlatformApiClient $api, string $accessToken, string $organizationId): void
-    {
-        $this->financials = $api->financials($accessToken, $organizationId);
-        foreach (['commissions', 'agreements'] as $resource) {
-            $this->loadRevenuePage($api, $accessToken, $organizationId, $resource, $this->currentPage($resource));
-        }
-    }
-
-    private function loadRevenuePage(PlatformApiClient $api, string $token, string $organizationId, string $resource, int $page): void
-    {
-        $fetch = fn (int $number): array => $resource === 'commissions'
-            ? $api->commissions($token, $organizationId, $number)
-            : $api->agreements($token, $organizationId, $number);
-        $result = $fetch($page);
-        if ($page > $result['meta']['last_page']) {
-            $result = $fetch($result['meta']['last_page']);
-        }
-        $this->assignPage($resource, $result);
     }
 
     /** @param array{data: list<array<string, mixed>>, meta: array{current_page: int, last_page: int, per_page: int, total: int}, links: array<string, ?string>} $page */

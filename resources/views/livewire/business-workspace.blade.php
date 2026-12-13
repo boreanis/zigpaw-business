@@ -629,8 +629,8 @@
                         @forelse (data_get($financials, 'currencies', []) as $currency)
                             @foreach ($currency['commissions'] as $group)
                                 <article class="metric-card">
-                                    <span>{{ $currency['currency'] }} · {{ $group['status_label'] ?? str($group['status'])->headline() }}{{ ($group['payable'] ?? false) ? ' (payable)' : '' }}</span>
-                                    <strong>{{ $group['amount_display'] ?? 'Unavailable' }}</strong>
+                                    <span>{{ $group['status_label'] ?? str($group['status'])->headline() }}{{ ($group['payable'] ?? false) ? ' (payable)' : '' }}</span>
+                                    <strong>{{ \App\Support\Money::format($group['amount_cents'] ?? null, $currency['currency'] ?? null) }}</strong>
                                     <small>{{ $group['entry_count'] }} {{ str('commission entry')->plural($group['entry_count']) }}</small>
                                 </article>
                             @endforeach
@@ -642,7 +642,7 @@
                     <x-business.data-list label="Recent commissions">
                         @forelse ($commissions as $commission)
                             <x-business.data-row :title="str($commission['event_type'])->headline()" :description="$this->displayDate($commission['created_at'] ?? null)">
-                                <div class="amount"><strong>{{ $commission['currency'] }} {{ $commission['amount_display'] ?? 'Unavailable' }}</strong><small>{{ $commission['status_label'] ?? str($commission['status'])->headline() }}</small></div>
+                                <div class="amount"><strong>{{ \App\Support\Money::format($commission['commission_amount_cents'] ?? null, $commission['currency'] ?? null) }}</strong><small>{{ $commission['status_label'] ?? str($commission['status'])->headline() }}</small></div>
                             </x-business.data-row>
                         @empty
                             <li class="empty-row">No commissions have been recorded.</li>

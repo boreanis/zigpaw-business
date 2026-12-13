@@ -1037,9 +1037,6 @@
                                                                         },
                                                                         "amount_cents": {
                                                                             "type": "integer"
-                                                                        },
-                                                                        "amount_display": {
-                                                                            "type": "string"
                                                                         }
                                                                     },
                                                                     "required": [
@@ -1047,8 +1044,7 @@
                                                                         "status_label",
                                                                         "payable",
                                                                         "entry_count",
-                                                                        "amount_cents",
-                                                                        "amount_display"
+                                                                        "amount_cents"
                                                                     ]
                                                                 }
                                                             }
@@ -4990,17 +4986,15 @@
                         }
                     },
                     {
-                        "name": "X-Zigpaw-Team-Invitation-Token",
-                        "in": "header",
+                        "name": "token",
+                        "in": "query",
                         "required": true,
                         "schema": {
                             "type": "string",
-                            "minLength": 64,
-                            "maxLength": 64,
                             "pattern": "^[A-Za-z0-9]{64}$",
-                            "writeOnly": true
-                        },
-                        "description": "Server-held invitation capability for the verified intended recipient; never place it in a query."
+                            "minLength": 64,
+                            "maxLength": 64
+                        }
                     }
                 ],
                 "responses": {
@@ -5010,25 +5004,12 @@
                             "application/json": {
                                 "schema": {
                                     "type": "object",
-                                    "additionalProperties": false,
-                                    "required": [
-                                        "data"
-                                    ],
                                     "properties": {
                                         "data": {
                                             "type": "object",
-                                            "additionalProperties": false,
-                                            "required": [
-                                                "id",
-                                                "organization_name",
-                                                "role",
-                                                "status",
-                                                "expires_at"
-                                            ],
                                             "properties": {
                                                 "id": {
-                                                    "type": "string",
-                                                    "format": "uuid"
+                                                    "type": "string"
                                                 },
                                                 "organization_name": {
                                                     "type": "string"
@@ -5037,18 +5018,27 @@
                                                     "type": "string"
                                                 },
                                                 "status": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                        "invited"
-                                                    ]
+                                                    "type": "string"
                                                 },
                                                 "expires_at": {
-                                                    "type": "string",
-                                                    "format": "date-time"
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
                                                 }
-                                            }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "organization_name",
+                                                "role",
+                                                "status",
+                                                "expires_at"
+                                            ]
                                         }
-                                    }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
                                 }
                             }
                         }
@@ -6451,9 +6441,6 @@
                     "commission_amount_cents": {
                         "type": "integer"
                     },
-                    "amount_display": {
-                        "type": "string"
-                    },
                     "currency": {
                         "type": "string"
                     },
@@ -6490,7 +6477,6 @@
                     "subscription_amount_cents",
                     "subscription_currency",
                     "commission_amount_cents",
-                    "amount_display",
                     "currency",
                     "status",
                     "status_label",
@@ -7759,5 +7745,67 @@
         }
     },
     "tags": [],
-    "x-zigpaw-audience": "business"
+    "x-zigpaw-audience": "business",
+    "x-zigpaw-country-currency-scales": {
+        "whole": [
+            "BIF",
+            "CLP",
+            "DJF",
+            "GNF",
+            "ISK",
+            "JPY",
+            "KMF",
+            "KRW",
+            "MGA",
+            "PYG",
+            "RWF",
+            "UGX",
+            "UYI",
+            "VND",
+            "VUV",
+            "XAF",
+            "XOF",
+            "XPF"
+        ],
+        "three": [
+            "BHD",
+            "IQD",
+            "JOD",
+            "KWD",
+            "LYD",
+            "OMR",
+            "TND"
+        ],
+        "four": [
+            "CLF",
+            "UYW"
+        ],
+        "undefined": [
+            "XAG",
+            "XAU",
+            "XBA",
+            "XBB",
+            "XBC",
+            "XBD",
+            "XDR",
+            "XPD",
+            "XPT",
+            "XSU",
+            "XTS",
+            "XUA",
+            "XXX"
+        ],
+        "whole_in_hundredths": [
+            "ISK",
+            "UGX"
+        ],
+        "two_digit_fallback": [
+            "USD",
+            "AUD",
+            "EUR",
+            "GBP",
+            "CAD",
+            "NZD"
+        ]
+    }
 }

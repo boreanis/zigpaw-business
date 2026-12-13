@@ -203,7 +203,7 @@ class BusinessWorkspaceSelectorTest extends TestCase
             $page = (int) $request['page'];
 
             return Http::response($this->page($path === 'agreements' ? [] : [[
-                'id' => 'entry-'.$page, 'event_type' => 'referral', 'currency' => 'CAD', 'amount_display' => '2.00', 'status' => 'approved',
+                'id' => 'entry-'.$page, 'event_type' => 'referral', 'currency' => 'CAD', 'commission_amount_cents' => 200, 'status' => 'approved',
             ]], $page, 30));
         });
         $screen = Livewire::withQueryParams(['section' => 'revenue'])->test(BusinessWorkspace::class)

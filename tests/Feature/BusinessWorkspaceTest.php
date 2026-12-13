@@ -357,8 +357,8 @@ class BusinessWorkspaceTest extends TestCase
             ]])),
             'https://api.zigpaw.test/v1/business/financials' => Http::response(['data' => ['currencies' => [[
                 'currency' => 'CAD', 'commissions' => [
-                    ['status' => 'approved', 'status_label' => 'Approved', 'payable' => true, 'entry_count' => 1, 'amount_cents' => 2000, 'amount_display' => '20.00'],
-                    ['status' => 'refunded', 'status_label' => 'Refunded', 'payable' => false, 'entry_count' => 1, 'amount_cents' => 3000, 'amount_display' => '30.00'],
+                    ['status' => 'approved', 'status_label' => 'Approved', 'payable' => true, 'entry_count' => 1, 'amount_cents' => 2000],
+                    ['status' => 'refunded', 'status_label' => 'Refunded', 'payable' => false, 'entry_count' => 1, 'amount_cents' => 3000],
                 ],
             ]]]]),
             'https://api.zigpaw.test/v1/business/financials/commissions*' => Http::response(self::page([])),
@@ -378,7 +378,7 @@ class BusinessWorkspaceTest extends TestCase
         $component->call('showSection', 'revenue')
             ->assertSet('section', 'revenue')
             ->assertSee('Commission activity and agreements')
-            ->assertSeeHtmlInOrder(['CAD · Approved (payable)', '20.00', 'CAD · Refunded', '30.00'])
+            ->assertSeeHtmlInOrder(['Approved (payable)', 'CAD 20.00', 'Refunded', 'CAD 30.00'])
             ->assertDontSee('50.00');
 
         $component->call('showSection', 'programs')
