@@ -86,6 +86,16 @@ final class RecordingSessionHandler implements SessionHandlerInterface
         $this->sessions = $sessions;
     }
 
+    public function create_sid(): string
+    {
+        return bin2hex(random_bytes(20));
+    }
+
+    public function validateId(string $id): bool
+    {
+        return isset($this->sessions[$id]);
+    }
+
     public function open(string $path, string $name): bool
     {
         return true;

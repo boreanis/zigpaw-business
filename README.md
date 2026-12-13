@@ -414,11 +414,11 @@ Navigation is derived from API-provided capabilities and release state. Hiding a
 
 ## Setup
 
-Install PHP 8.5 with the Intl extension on every web and worker host. Run `composer check-platform-reqs` before serving the workspace. Revenue cards display the currency once, with each exact minor-unit amount.
+Install PHP 8.6 with the Intl extension on every web and worker host. Run `composer check-platform-reqs` before serving the workspace. Revenue cards display the currency once, with each exact minor-unit amount.
 
-The lockfiles use PHP 8.5, Laravel 13.43.0, Livewire 4.4.8, PHPUnit 13.4.8,
-Vite 8.3.8, Laravel Vite Plugin 3.2.1 and Tailwind CSS 4.3.5. CI pins Node
-26.13.1 LTS and npm 12.2.3. Node 24.22.3 and later 24.x releases are also
+The lockfiles use PHP 8.6, Laravel 13.46.0, Livewire 4.4.12, PHPUnit 13.5.2,
+Vite 8.4.2, Laravel Vite Plugin 3.2.1 and Tailwind CSS 4.3.5. CI pins Node
+26.15.0 LTS and npm 12.2.3. Node 24.22.3 and later 24.x releases are also
 supported by the manifest. Install the reviewed
 locks; framework upgrades do not authorize a Business database or migrations.
 
