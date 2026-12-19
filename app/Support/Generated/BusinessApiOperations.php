@@ -12,7 +12,7 @@ final class BusinessApiOperations
 {
     /** @var array<string, string> */
     public const CONTRACT_SHA256 = [
-        'business-v1' => 'a07adaa17321bbc976b08a613d98c42007e65431a597c0f2ede52969f0e6ae5f',
+        'business-v1' => '1fd9bd16cd212ecb93467804713c0d2fc5eb651689ef58c9275ffda89e6f2b70',
         'clinical-v1' => '3a0e68a59eb60f07beb6e83b5be533569528ef308b29dbea5fa074b8cb557393',
     ];
 

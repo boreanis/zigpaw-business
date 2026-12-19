@@ -823,6 +823,28 @@
                             }
                         }
                     },
+                    "403": {
+                        "description": "An error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview.",
+                                            "examples": [
+                                                ""
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
                     "429": {
                         "description": "Too many requests",
                         "content": {
@@ -6066,11 +6088,14 @@
                         "anyOf": [
                             {
                                 "type": "array",
-                                "items": {
-                                    "type": "string"
-                                },
-                                "minItems": 0,
-                                "maxItems": 0
+                                "prefixItems": [
+                                    {
+                                        "type": "string",
+                                        "const": "complete"
+                                    }
+                                ],
+                                "minItems": 1,
+                                "maxItems": 1
                             },
                             {
                                 "type": "array",
@@ -6093,14 +6118,11 @@
                             },
                             {
                                 "type": "array",
-                                "prefixItems": [
-                                    {
-                                        "type": "string",
-                                        "const": "complete"
-                                    }
-                                ],
-                                "minItems": 1,
-                                "maxItems": 1
+                                "items": {
+                                    "type": "string"
+                                },
+                                "minItems": 0,
+                                "maxItems": 0
                             }
                         ]
                     },
